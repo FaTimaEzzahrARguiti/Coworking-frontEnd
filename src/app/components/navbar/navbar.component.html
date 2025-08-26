@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <div class="logo">
+    <mat-icon class="icon" aria-hidden="false" aria-label="Logo icon">business_center</mat-icon>
+    <span class="brand">CoWorkSpace</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">Accueil</a></li>
+    <li><a routerLink="/rooms" routerLinkActive="active">Espaces</a></li>
+    <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="search-box">
+      <input type="text" placeholder="Rechercher un espace..." />
+      <mat-icon class="search-icon">search</mat-icon>
+    </div>
+    <button mat-raised-button color="accent" routerLink="/register">S'inscrire</button>
+    <button mat-flat-button color="primary" routerLink="/login">Connexion</button>
+  </div>
+</nav>
