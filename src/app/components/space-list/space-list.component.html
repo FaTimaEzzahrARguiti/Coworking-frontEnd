@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col" *ngFor="let space of spaces">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ space.name }}</h5>
+          <p class="card-text">
+            <strong>Adresse:</strong> {{ space.address }}
+          </p>
+          <p class="card-text">
+            <strong>Capacité:</strong> {{ space.capacity }}
+          </p>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <button mat-raised-button color="primary">
+            Afficher Rooms
+          </button>
+          <div>
+            <button mat-icon-button color="accent" [routerLink]="['/edit-space', space.id]">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteSpace(space.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -18,6 +18,10 @@ import {LoginComponent} from "./components/login/login.component";
 import {RegisterComponent} from "./components/register/register.component";
 import {HttpClientModule} from "@angular/common/http";
 import { HomeComponent } from './components/home/home.component';
+import { SpaceListComponent } from './components/space-list/space-list.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { DashboardCardComponent } from './components/dashboard-card/dashboard-card.component';
+import { AddSpaceComponent } from './components/add-space/add-space.component';
 
 @NgModule({
   declarations: [
@@ -25,6 +29,10 @@ import { HomeComponent } from './components/home/home.component';
     NavbarComponent,
     ListRoomComponent,
     HomeComponent,
+    DashboardComponent,
+    DashboardCardComponent,
+    AddSpaceComponent,
+
   ],
   imports: [
     BrowserModule,

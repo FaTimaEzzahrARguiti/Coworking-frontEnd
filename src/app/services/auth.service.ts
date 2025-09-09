@@ -6,7 +6,7 @@ import { Observable, Subject, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8090/api/v1/auth/authenticate';
+  private apiUrl = 'http://localhost:8090/api/v1/auth';
   private tokenKey = 'auth_token';
   private userKey = 'auth_user';
 

@@ -1,0 +1,113 @@
+/* Styles pour le wrapper et la sidebar (pas de changement majeur) */
+#wrapper {
+  overflow-x: hidden;
+  background-color: #f8f9fa;
+}
+
+#sidebar-wrapper {
+  min-height: 100vh;
+  margin-left: -15rem;
+  -webkit-transition: margin .25s ease-out;
+  -moz-transition: margin .25s ease-out;
+  -o-transition: margin .25s ease-out;
+  transition: margin .25s ease-out;
+  width: 15rem;
+  z-index: 1000;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+#sidebar-wrapper .sidebar-heading {
+  padding: 0.875rem 1.25rem;
+  font-size: 1.2rem;
+  color: #fff;
+  font-weight: bold;
+}
+
+#sidebar-wrapper .list-group {
+  width: 15rem;
+}
+
+#page-content-wrapper {
+  min-width: 100vw;
+  width: 100%;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+  margin-left: 0;
+}
+
+/* Styles pour les petits écrans */
+@media (min-width: 768px) {
+  #sidebar-wrapper {
+    margin-left: 0;
+  }
+
+  #page-content-wrapper {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #wrapper.toggled #sidebar-wrapper {
+    margin-left: -15rem;
+  }
+}
+
+/* Customisation des liens */
+.list-group-item-dark.active {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+.list-group-item-dark {
+  background-color: #212529;
+  color: #adb5bd;
+  border-color: #343a40;
+}
+.list-group-item-dark:hover {
+  background-color: #343a40;
+}
+
+/* --- Styles pour les cartes (réorganisés et complétés) --- */
+.card {
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  color: #0d6efd;
+}
+
+.card-value {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #343a40;
+}
+
+.card-title {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.card-footer {
+  font-size: 0.9rem;
+}
+
+/* Styles pour les placeholders (calendrier, graphiques) */
+.calendar-placeholder, .chart-placeholder {
+  height: 300px;
+  background-color: #f8f9fa;
+  border: 1px dashed #ced4da;
+  border-radius: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #6c757d;
+  font-size: 1.2rem;
+}

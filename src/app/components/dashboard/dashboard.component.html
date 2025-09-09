@@ -1,0 +1,93 @@
+<div class="d-flex" id="wrapper">
+  <div class="bg-dark text-light border-end" id="sidebar-wrapper">
+    <div class="sidebar-heading border-bottom bg-dark">
+      Dashboard Admin
+    </div>
+    <div class="list-group list-group-flush">
+      <a class="list-group-item list-group-item-action list-group-item-dark p-3" href="#!">Salles</a>
+      <a class="list-group-item list-group-item-action list-group-item-dark p-3" href="#!">Réservations</a>
+    </div>
+  </div>
+  <div id="page-content-wrapper">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+      <div class="container-fluid">
+        <button class="btn btn-primary" id="sidebarToggle" (click)="toggleSidebar()">
+          <i class="bi bi-list">Masquer/Afficher</i>
+        </button>
+        <div class="d-flex">
+          <button class="btn btn-outline-dark" type="button" (click)="logout()">Déconnexion</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+      <h1 class="mb-4">Aperçu du système</h1>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <app-dashboard-card
+            title="Coworking espace"
+            [value]="coworkingSpaceName"
+            icon="bi bi-building"
+          ></app-dashboard-card>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <app-dashboard-card
+            title="Total Salles"
+            [value]="totalRooms.toString()"
+            icon="bi bi-building"
+          ></app-dashboard-card>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <app-dashboard-card
+            title="Réservations en cours"
+            [value]="totalReservations.toString()"
+            icon="bi bi-calendar-check"
+          ></app-dashboard-card>
+        </div>
+      </div>
+
+      <hr class="my-5" />
+
+      <div class="row g-4">
+        <div class="col-12">
+          <h2>Visualisation du Calendrier Général</h2>
+          <div class="card p-4">
+            <p>Un calendrier interactif sera affiché ici pour voir les réservations.</p>
+            <div class="calendar-placeholder">
+              <i class="bi bi-calendar-week-fill me-2"></i> Calendrier en cours de développement...
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <h2>Dernières Réservations</h2>
+          <table class="table table-hover table-striped">
+            <thead>
+            <tr>
+              <th>ID</th>
+              <th>Salle</th>
+              <th>Client</th>
+              <th>Début</th>
+              <th>Fin</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col-lg-6">
+          <h2>Statistiques d'utilisation</h2>
+          <div class="card p-4">
+            <p>Des graphiques pour visualiser les statistiques d'utilisation des salles.</p>
+            <div class="chart-placeholder">
+              <i class="bi bi-graph-up-arrow me-2"></i> Statistiques à venir...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

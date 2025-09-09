@@ -33,7 +33,7 @@ import { AuthService } from '../../services/auth.service';
 export class RegisterComponent {
   registerForm: FormGroup;
   hidePassword = true;
-  roles = ['MEMBER', 'ADMIN', 'REVIEWER', 'MODERATOR'];
+  roles = ['CLIENT', 'ADMIN'];
 
   constructor(
     private fb: FormBuilder,
