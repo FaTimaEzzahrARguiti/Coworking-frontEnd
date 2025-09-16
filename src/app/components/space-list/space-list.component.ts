@@ -44,22 +44,27 @@ export class SpaceListComponent implements OnInit {
     });
   }
 
-  deleteSpace(id: number): void {
-    if (confirm('est ce que vous voulez vraimant supprimer cet espace?')) {
+  deleteSpace(id: number | undefined): void {
+    if (!id) {
+      console.error("⚠️ ID de l'espace est null !");
+      return;
+    }
+
+    if (confirm('Est-ce que vous voulez vraiment supprimer cet espace?')) {
       this.spaceService.deleteSpace(id).subscribe({
         next: () => {
-          console.log(`L'espace ${id} est supprimé.`);
+          console.log(`✅ L'espace ${id} est supprimé.`);
           this.loadSpaces();
         },
         error: (error) => {
-          console.error('Erreur:', error);
+          console.error('Erreur suppression:', error);
         }
       });
     }
   }
 
+
   editSpace(id: number): void {
-    // F had l'cas, ghadi n'naviguéw l'page dyal l'édition
     console.log(`${id}`);
     // Tqder tzid router.navigate hna
   }

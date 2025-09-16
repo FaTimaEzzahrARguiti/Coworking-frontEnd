@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import {AuthService} from "../../services/auth.service";
 import {AdminService} from "../../services/admin.service"; // إضافة Router
@@ -15,11 +15,14 @@ export class DashboardComponent implements OnInit {
   totalReservations: number = 0;
   reservations: any[] = [];
   adminId: number | null = null;
+  @Input() title: string = '';
+  @Input() value: string = '';
+  @Input() icon: string = '';
 
   constructor(
     public authService: AuthService,
     private adminService: AdminService,
-    private router: Router // إضافة Router
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -70,7 +73,7 @@ export class DashboardComponent implements OnInit {
 
   logout(): void {
     this.authService.removeAuthData();
-    this.router.navigate(['/login']); // توجيه لصفحة الـ login
+    this.router.navigate(['/login']);
   }
 
   toggleSidebar() {

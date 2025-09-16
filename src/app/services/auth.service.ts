@@ -17,6 +17,7 @@ export class AuthService {
   login(credentials: { email: string, password: string }): Observable<any> {
     return this.http.post(`${this.apiUrl}/authenticate`, credentials).pipe(
       tap((response: any) => {
+        console.log("🔎 Backend response:", response);
         if (response.token) {
           this.setAuthData(response.token, {
             id: response.id,
@@ -37,6 +38,7 @@ export class AuthService {
 
   private setAuthData(token: string, user: any): void {
     localStorage.setItem(this.tokenKey, token);
+    console.log("✅ User saved in localStorage:", user);
     localStorage.setItem(this.userKey, JSON.stringify(user));
   }
 

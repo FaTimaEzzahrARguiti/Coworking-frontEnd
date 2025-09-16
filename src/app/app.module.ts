@@ -6,6 +6,9 @@ import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { MatCardModule } from '@angular/material/card';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
 import { ListRoomComponent } from './components/list-room/list-room.component';
 import {provideRouter, Router, RouterModule} from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -20,8 +23,10 @@ import {HttpClientModule} from "@angular/common/http";
 import { HomeComponent } from './components/home/home.component';
 import { SpaceListComponent } from './components/space-list/space-list.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
-import { DashboardCardComponent } from './components/dashboard-card/dashboard-card.component';
+
 import { AddSpaceComponent } from './components/add-space/add-space.component';
+import { SpaceFormComponent } from './components/space-form/space-form.component';
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 
 @NgModule({
   declarations: [
@@ -30,9 +35,8 @@ import { AddSpaceComponent } from './components/add-space/add-space.component';
     ListRoomComponent,
     HomeComponent,
     DashboardComponent,
-    DashboardCardComponent,
     AddSpaceComponent,
-
+    SpaceFormComponent
   ],
   imports: [
     BrowserModule,
@@ -41,14 +45,20 @@ import { AddSpaceComponent } from './components/add-space/add-space.component';
     CommonModule,
     RouterModule,
     MatInputModule,
-    LoginComponent,
-    RegisterComponent,
-    HttpClientModule,
     MatButtonModule,
     MatCardModule,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatListModule,
     MatFormFieldModule,
     MatIconModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    FormsModule,
+    ReactiveFormsModule,
+    HttpClientModule,
+    LoginComponent,
+    RegisterComponent,
+    SpaceListComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

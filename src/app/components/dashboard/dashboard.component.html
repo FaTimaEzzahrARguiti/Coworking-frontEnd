@@ -15,37 +15,30 @@
           <i class="bi bi-list">Masquer/Afficher</i>
         </button>
         <div class="d-flex">
+          <button class="btn btn-primary" routerLink="/addSpace" >
+            <i class="bi bi-list">Ajouter votre Espace</i>
+          </button>
           <button class="btn btn-outline-dark" type="button" (click)="logout()">Déconnexion</button>
         </div>
       </div>
     </nav>
 
     <div class="container-fluid mt-4">
-      <h1 class="mb-4">Aperçu du système</h1>
+      <div class="container-fluid mt-4">
+        <h1 class="mb-4">Aperçu du système - {{ coworkingSpaceName }}</h1>
+      </div>
 
       <div class="row g-4">
         <div class="col-md-6 col-lg-3">
-          <app-dashboard-card
-            title="Coworking espace"
-            [value]="coworkingSpaceName"
-            icon="bi bi-building"
-          ></app-dashboard-card>
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ title }}</h5>
+              <p class="card-text display-4">{{ value }}</p>
+              <i class="{{ icon }} fa-2x text-primary"></i>
+            </div>
+          </div>
+
         </div>
-        <div class="col-md-6 col-lg-3">
-          <app-dashboard-card
-            title="Total Salles"
-            [value]="totalRooms.toString()"
-            icon="bi bi-building"
-          ></app-dashboard-card>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <app-dashboard-card
-            title="Réservations en cours"
-            [value]="totalReservations.toString()"
-            icon="bi bi-calendar-check"
-          ></app-dashboard-card>
-        </div>
-      </div>
 
       <hr class="my-5" />
 

@@ -45,7 +45,7 @@ export class RegisterComponent {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(3)]],
-      role: ['SENDER', Validators.required]
+      role: ['ADMIN', Validators.required]
     });
   }
 
